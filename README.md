@@ -91,7 +91,7 @@ Image on DockerHub: `docker pull ayoubdahhech/csv-analyzer:latest`
 - [x] Tests, JaCoCo, PiTest
 - [ ] JML and OpenJML
 - [ ] JMH benchmarks
-- [x] Security analysis (CodeQL, Dependabot, GitGuardian, Snyk, SonarQube)
+- [ ] Security analysis (CodeQL, Dependabot, GitGuardian, Snyk, SonarQube)
 
 Apache Commons CSV
 ===================
@@ -175,7 +175,7 @@ Please see the [list of components](https://commons.apache.org/components.html)
 
 The security and quality assessment reports are available below:
 
-- [Security Analysis Report](security.md)
+- [Security Analysis Report](SECURITY.md)
 - [Security and Quality Assessment Report](Security_and_Quality.md)
 
 Security tools integrated:
