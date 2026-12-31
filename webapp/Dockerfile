@@ -13,7 +13,8 @@ WORKDIR /app
 COPY --from=build /build/target/*.jar app.jar
 
 # Apply the latest OS security patches, then create a non-root user
-RUN apk upgrade --no-cache \
+RUN apk update \
+    && apk upgrade --no-cache \
     && addgroup -S appgroup \
     && adduser -S appuser -G appgroup \
     && chown -R appuser:appgroup /app
