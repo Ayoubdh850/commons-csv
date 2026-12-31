@@ -30,7 +30,7 @@
 
 &#x20;limitations under the License.
 
-\-->
+-->
 
 
 # Security and Quality Assessment Report
@@ -166,7 +166,7 @@ The Dockerfile target still reports operating-system-related findings that requi
 
 
 
-\## 4. SonarCloud Quality Analysis
+## 4. SonarCloud Quality Analysis
 
 
 
@@ -204,7 +204,7 @@ The project successfully passed the SonarCloud Quality Gate.
 
 
 
-\## 5. Docker Container Security
+## 5. Docker Container Security
 
 
 
@@ -220,17 +220,17 @@ The implemented security practices include:
 
 
 
-\- Alpine operating system package upgrades.
+- Alpine operating system package upgrades.
 
-\- Execution under a dedicated non-root user.
+- Execution under a dedicated non-root user.
 
-\- Reduced runtime image footprint.
+- Reduced runtime image footprint.
 
-\- Separation between build and runtime stages.
+- Separation between build and runtime stages.
 
 
 
-\### Local Package Verification
+### Local Package Verification
 
 
 
@@ -250,11 +250,11 @@ Observed package versions:
 
 
 
-\- `busybox`: 1.37.0-r35
+- `busybox`: 1.37.0-r35
 
-\- `busybox-binsh`: 1.37.0-r35
+- `busybox-binsh`: 1.37.0-r35
 
-\- `sqlite-libs`: 3.54.1-r2
+- `sqlite-libs`: 3.54.1-r2
 
 
 
@@ -266,7 +266,7 @@ It does not independently prove that all reported Snyk vulnerabilities are resol
 
 
 
-\## 6. OpenSSF Scorecard Analysis
+## 6. OpenSSF Scorecard Analysis
 
 
 
@@ -282,9 +282,9 @@ GitHub Code Scanning displayed:
 
 
 
-\- 23 open findings.
+- 23 open findings.
 
-\- 14 closed findings.
+- 14 closed findings.
 
 
 
@@ -292,13 +292,13 @@ Examples of detected checks include:
 
 
 
-\- Code-Review
+- Code-Review
 
-\- Maintained
+- Maintained
 
-\- Branch-Protection
+- Branch-Protection
 
-\- Pinned-Dependencies
+- Pinned-Dependencies
 
 
 
@@ -310,7 +310,7 @@ They should be assessed individually rather than interpreted as 23 confirmed exp
 
 
 
-\## 7. Testing and Code Coverage
+## 7. Testing and Code Coverage
 
 
 
@@ -326,7 +326,7 @@ The testing and CI/CD workflows provide automated verification of the project bu
 
 
 
-\## 8. Security and Quality Summary
+## 8. Security and Quality Summary
 
 
 
@@ -362,7 +362,7 @@ The testing and CI/CD workflows provide automated verification of the project bu
 
 
 
-\## 9. Conclusion
+## 9. Conclusion
 
 
 
