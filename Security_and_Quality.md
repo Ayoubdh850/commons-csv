@@ -147,13 +147,9 @@ Latest observed results:
 
 
 | Target | Critical | High | Medium | Low |
-
 |---|---:|---:|---:|---:|
-
 | `pom.xml` | 0 | 0 | 0 | 0 |
-
 | `webapp/pom.xml` | 0 | 0 | 0 | 0 |
-
 | `webapp/Dockerfile` | 0 | 7 | 8 | 15 |
 
 
@@ -179,23 +175,14 @@ The latest observed results were:
 
 
 | Metric | Result |
-
 |---|---:|
-
 | Quality Gate | Passed |
-
 | Security Rating | A |
-
 | Reliability Rating | A |
-
 | Maintainability Rating | A |
-
 | Security Hotspots Reviewed | 100% |
-
 | Code Coverage | 95.7% |
-
 | Code Duplication | 0.0% |
-
 | Lines of Code | 197 |
 
 
