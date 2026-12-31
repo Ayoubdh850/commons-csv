@@ -91,7 +91,7 @@ Image on DockerHub: `docker pull ayoubdahhech/csv-analyzer:latest`
 - [x] Tests, JaCoCo, PiTest
 - [ ] JML and OpenJML
 - [ ] JMH benchmarks
-- [xs] Security analysis (CodeQL, Dependabot, GitGuardian, Snyk, SonarQube)
+- [x] Security analysis (CodeQL, Dependabot, GitGuardian, Snyk, SonarQube)
 
 Apache Commons CSV
 ===================
