@@ -318,35 +318,20 @@ The testing and CI/CD workflows provide automated verification of the project bu
 
 
 | Component | Observed result |
-
 |---|---|
-
 | GitHub Actions | Successful observed runs |
-
 | Dependabot | 0 open alerts |
-
 | Secret Scanning | 0 open alerts |
-
 | GitGuardian | 0 matching incidents |
-
 | Snyk Maven targets | 0 vulnerabilities |
-
 | Snyk Docker target | 7 High, 8 Medium, 15 Low |
-
 | SonarCloud Quality Gate | Passed |
-
 | SonarCloud Security | A |
-
 | SonarCloud Reliability | A |
-
 | SonarCloud Maintainability | A |
-
 | SonarCloud Coverage | 95.7% |
-
 | SonarCloud Duplications | 0.0% |
-
 | OpenSSF Scorecard | 23 open, 14 closed findings |
-
 
 
 ## 9. Conclusion
