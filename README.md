@@ -175,7 +175,7 @@ Please see the [list of components](https://commons.apache.org/components.html)
 
 The security and quality assessment reports are available below:
 
-- [Security Analysis Report](security.md)
+- [Security Analysis Report](securityR.md)
 - [Security and Quality Assessment Report](Security_and_Quality.md)
 
 Security tools integrated:
