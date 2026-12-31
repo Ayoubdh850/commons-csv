@@ -31,12 +31,10 @@
 \-->
 
 
-
-\# Security and Quality Assessment Report
-
+# Security and Quality Assessment Report
 
 
-\## 1. Introduction
+## 1. Introduction
 
 
 
@@ -48,7 +46,7 @@ The assessment focuses on automated testing, continuous integration, static code
 
 
 
-\## 2. CI/CD Integration
+## 2. CI/CD Integration
 
 
 
@@ -60,19 +58,19 @@ The repository includes the following workflows:
 
 
 
-\- CI/CD Pipeline.
+- CI/CD Pipeline.
 
-\- Java CI.
+- Java CI.
 
-\- CodeQL.
+- CodeQL.
 
-\- Dependabot Updates.
+- Dependabot Updates.
 
-\- Dependency Review.
+- Dependency Review.
 
-\- Docker Build.
+- Docker Build.
 
-\- Scorecards supply-chain security.
+- Scorecards supply-chain security.
 
 
 
@@ -80,11 +78,11 @@ The observed workflow runs completed successfully.
 
 
 
-\## 3. Security Assessment
+## 3. Security Assessment
 
 
 
-\### 3.1 Dependabot
+### 3.1 Dependabot
 
 
 
@@ -94,11 +92,11 @@ Dependabot was enabled to monitor project dependencies.
 
 Observed result:
 
-\- Open alerts: 0.
+- Open alerts: 0.
 
 
 
-\### 3.2 GitHub Secret Scanning
+### 3.2 GitHub Secret Scanning
 
 
 
@@ -108,11 +106,11 @@ Secret Scanning was enabled to detect accidentally exposed credentials.
 
 Observed result:
 
-\- Open alerts: 0.
+- Open alerts: 0.
 
 
 
-\### 3.3 GitGuardian
+### 3.3 GitGuardian
 
 
 
@@ -126,7 +124,7 @@ The repository `Ayoubdh850/commons-csv` was selected using the repository filter
 
 Observed result:
 
-\- Matching incidents: 0.
+- Matching incidents: 0.
 
 
 
@@ -134,7 +132,7 @@ An incident detected in another repository (`sales-bigdata`) is outside the scop
 
 
 
-\### 3.4 Snyk Analysis
+### 3.4 Snyk Analysis
 
 
 
