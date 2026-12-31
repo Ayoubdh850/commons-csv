@@ -7,12 +7,16 @@ COPY src ./src
 RUN mvn -B clean package -DskipTests
 
 # ---- Runtime stage ----
-FROM eclipse-temurin:21-jre
+# Alpine-based JRE: no glibc/shadow, much smaller attack surface
+FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=build /build/target/*.jar app.jar
 
-# Least privilege: run as non-root
-RUN useradd -m appuser && chown -R appuser:appuser /app
+# Apply the latest OS security patches, then create a non-root user
+RUN apk upgrade --no-cache \
+    && addgroup -S appgroup \
+    && adduser -S appuser -G appgroup \
+    && chown -R appuser:appgroup /app
 USER appuser
 
 EXPOSE 8080
