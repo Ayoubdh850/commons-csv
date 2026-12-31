@@ -1,8 +1,10 @@
-<!---
+
+
+<!--
 
 &#x20;Licensed to the Apache Software Foundation (ASF) under one or more
 
-&#x20;contributor license agreements.  See the NOTICE file distributed with
+&#x20;contributor license agreements. See the NOTICE file distributed with
 
 &#x20;this work for additional information regarding copyright ownership.
 
@@ -10,7 +12,7 @@
 
 &#x20;(the "License"); you may not use this file except in compliance with
 
-&#x20;the License.  You may obtain a copy of the License at
+&#x20;the License. You may obtain a copy of the License at
 
 
 
@@ -42,7 +44,7 @@ This report presents the security and software quality assessment of the Apache 
 
 
 
-The assessment focuses on automated testing, continuous integration, static code analysis, dependency security, Docker container security and software supply-chain practices.
+The assessment focuses on automated testing, continuous integration, static code analysis, dependency security, Docker container security, and software supply-chain practices.
 
 
 
@@ -50,7 +52,7 @@ The assessment focuses on automated testing, continuous integration, static code
 
 
 
-GitHub Actions was used to automate project integration, testing and security analysis.
+GitHub Actions was used to automate project integration, testing, and security analysis.
 
 
 
@@ -74,7 +76,7 @@ The repository includes the following workflows:
 
 
 
-The observed workflow runs completed successfully.
+All observed workflow runs completed successfully.
 
 
 
@@ -148,11 +150,11 @@ Latest observed results:
 
 |---|---:|---:|---:|---:|
 
-| pom.xml | 0 | 0 | 0 | 0 |
+| `pom.xml` | 0 | 0 | 0 | 0 |
 
-| webapp/pom.xml | 0 | 0 | 0 | 0 |
+| `webapp/pom.xml` | 0 | 0 | 0 | 0 |
 
-| webapp/Dockerfile | 0 | 7 | 8 | 15 |
+| `webapp/Dockerfile` | 0 | 7 | 8 | 15 |
 
 
 
@@ -228,7 +230,7 @@ The implemented security practices include:
 
 
 
-\### Local package verification
+\### Local Package Verification
 
 
 
@@ -248,11 +250,11 @@ Observed package versions:
 
 
 
-\- busybox: 1.37.0-r35
+\- `busybox`: 1.37.0-r35
 
-\- busybox-binsh: 1.37.0-r35
+\- `busybox-binsh`: 1.37.0-r35
 
-\- sqlite-libs: 3.54.1-r2
+\- `sqlite-libs`: 3.54.1-r2
 
 
 
@@ -290,13 +292,13 @@ Examples of detected checks include:
 
 
 
-\- Code-Review.
+\- Code-Review
 
-\- Maintained.
+\- Maintained
 
-\- Branch-Protection.
+\- Branch-Protection
 
-\- Pinned-Dependencies.
+\- Pinned-Dependencies
 
 
 
@@ -368,7 +370,7 @@ The Apache Commons CSV project integrates several software security and quality 
 
 
 
-Automated CI/CD workflows, dependency monitoring, secret scanning, static code analysis and Docker security measures contribute to improving project reliability and maintainability.
+Automated CI/CD workflows, dependency monitoring, secret scanning, static code analysis, and Docker security measures contribute to improving project reliability and maintainability.
 
 
 
