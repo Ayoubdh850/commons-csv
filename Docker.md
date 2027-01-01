@@ -1,104 +1,64 @@
 <!---
+ Licensed to the Apache Software Foundation (ASF) under one or more
+ contributor license agreements.  See the NOTICE file distributed with
+ this work for additional information regarding copyright ownership.
+ The ASF licenses this file to You under the Apache License, Version 2.0
+ (the "License"); you may not use this file except in compliance with
+ the License.  You may obtain a copy of the License at
 
-&#x20;Licensed to the Apache Software Foundation (ASF) under one or more
+      https://www.apache.org/licenses/LICENSE-2.0
 
-&#x20;contributor license agreements.  See the NOTICE file distributed with
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+# Docker Report
 
-&#x20;this work for additional information regarding copyright ownership.
+## Files
 
-&#x20;The ASF licenses this file to You under the Apache License, Version 2.0
+- `webapp/Dockerfile`: builds the CSV Analyzer web app (Spring Boot, Java 21).
+- `webapp/docker-compose.yml`: runs the web app together with PostgreSQL.
+- `.github/workflows/docker-build.yml`: builds and pushes the image to DockerHub.
 
-&#x20;(the "License"); you may not use this file except in compliance with
+## Dockerfile
 
-&#x20;the License.  You may obtain a copy of the License at
+Multi-stage build.
 
+1. **Build stage:** `maven:3.9-eclipse-temurin-21`. Dependencies are downloaded in their own layer (`dependency:go-offline`), then the source is copied and packaged with `-DskipTests`.
+2. **Runtime stage:** `eclipse-temurin:21-jre-alpine`. It holds only the JRE and the JAR. `apk upgrade --no-cache` installs the latest Alpine security fixes, and the app runs as a non-root user (`appuser`, created with `addgroup -S` and `adduser -S`).
 
+The Alpine base cut the Snyk findings of the Dockerfile target from 97 Medium to 8 Medium. The published image has 0 known vulnerabilities in the Snyk container scan (see `SECURITY.md`).
 
-&#x20;     https://www.apache.org/licenses/LICENSE-2.0
+## docker-compose.yml
 
+- `web`: the app on port 8080, `restart: on-failure`. The healthcheck uses `wget` on `127.0.0.1:8080`, because Alpine has no `bash`.
+- `db`: `postgres:16` with the named volume `db_data`, a `pg_isready` healthcheck and `restart: on-failure`.
+- `web` starts only when `db` is healthy (`depends_on` with `service_healthy`).
+- Database credentials come from a `.env` file that is not committed. The repository contains `.env.example` with dummy values.
 
+Both services report `healthy` in `docker compose ps`.
 
-&#x20;Unless required by applicable law or agreed to in writing, software
+## Anti-patterns avoided
 
-&#x20;distributed under the License is distributed on an "AS IS" BASIS,
+- No `:latest` base images: tags are fixed.
+- No secrets in the Dockerfile or the compose file.
+- `COPY` instead of `ADD`.
+- Not running as root.
+- Build tools are not shipped in the final image.
+- `.dockerignore` keeps `target/`, IDE files and `.git` out of the build context.
 
-&#x20;WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+## Audit of the reference workflow
 
-&#x20;See the License for the specific language governing permissions and
+1. **Trigger:** `workflow_run` on the CI/CD workflow with `conclusion == 'success'`, so it runs only after a successful pipeline.
+2. **Secrets:** the DockerHub username and token are GitHub secrets.
+3. **Multi-platform:** `linux/amd64` and `linux/arm64`.
+4. **Caching:** `cache-from` and `cache-to` with `type=gha`.
+5. **Metadata:** `docker/metadata-action` creates the tags `latest` and `sha-<commit>`.
 
-&#x20;limitations under the License.
+## DockerHub image
 
-\-->
-
-\# Docker Report
-
-
-
-\## Files
-
-\- `webapp/Dockerfile`: builds the CSV Analyzer web app (Spring Boot, Java 21).
-
-\- `webapp/docker-compose.yml`: runs the web app together with PostgreSQL.
-
-\- `.github/workflows/docker-build.yml`: builds and pushes the image to DockerHub.
-
-
-
-\## Dockerfile
-
-Multi-stage build. The first stage (`maven:3.9-eclipse-temurin-21`) compiles the project. The second stage (`eclipse-temurin:21-jre`) only contains the JRE and the final JAR, so the image is smaller and has fewer tools an attacker could use. The app runs as a non-root user (`appuser`).
-
-
-
-\## docker-compose.yml
-
-\- `web`: the app, port 8080, `restart: on-failure`, healthcheck on port 8080.
-
-\- `db`: `postgres:16` with the named volume `db\_data`, a `pg\_isready` healthcheck, and `restart: on-failure`.
-
-\- `web` starts only when `db` is healthy (`depends\_on` with `service\_healthy`).
-
-\- Database credentials come from a `.env` file that is not committed. The repository contains `.env.example` with dummy values.
-
-
-
-\## Anti-patterns avoided
-
-\- No `:latest` base images: tags are fixed.
-
-\- No secrets in the Dockerfile or compose file.
-
-\- `COPY` instead of `ADD`.
-
-\- Not running as root.
-
-\- Build tools are not shipped in the final image.
-
-\- `.dockerignore` keeps `target/`, IDE files and `.git` out of the build context.
-
-\- Dependencies are downloaded in a separate layer to use the cache.
-
-
-
-\## Audit of the reference workflow
-
-1\. \*\*Trigger:\*\* `workflow\_run` on the CI/CD workflow with `conclusion == 'success'`, so it runs only after a successful pipeline.
-
-2\. \*\*Secrets:\*\* DockerHub username and token are GitHub secrets, not stored in the file.
-
-3\. \*\*Multi-platform:\*\* `linux/amd64` and `linux/arm64`, so the image runs on PCs, Apple Silicon Macs and ARM servers.
-
-4\. \*\*Caching:\*\* `cache-from` and `cache-to` with `type=gha` reuse layers between runs.
-
-5\. \*\*Metadata:\*\* `docker/metadata-action` generates tags automatically (`latest` and the commit SHA).
-
-
-
-\## DockerHub image
-
-Published automatically by `docker-build.yml` after the CI/CD pipeline succeeds on `master`:
-
-`docker pull ayoubdahhech/csv-analyzer:latest`
-
-Tags: `latest` and `sha-<commit>`. Platforms: linux/amd64, linux/arm64.
-
+```bash
+docker pull ayoubdahhech/csv-analyzer:latest
+```

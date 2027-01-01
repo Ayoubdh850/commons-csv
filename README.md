@@ -82,11 +82,11 @@ The project reports and technical documentation are available below:
 
 - [CI/CD Pipeline](CICD.md)
 - [Docker Deployment](Docker.md)
-- [Unit Testing](unit-testing.md)
-- [Code Coverage – JaCoCo](coverage.md)
-- [Mutation Testing – PiTest](mutation.md)
-- [Formal Specification and Verification – JML/OpenJML](JML.md)
-- [Performance Benchmarking – JMH](JMH.md)
+- [Unit Testing](testing.md)
+- [Code Coverage - JaCoCo](coverage.md)
+- [Mutation Testing - PiTest](mutation.md)
+- [Formal Specification and Verification - JML/OpenJML](JML.md)
+- [Performance Benchmarking - JMH](benchmarking.md)
 - [Security Analysis](SECURITY.md)
 - [Security and Quality Assessment](Security_and_Quality.md)
 
@@ -99,11 +99,16 @@ The project reports and technical documentation are available below:
 - [x] Unit testing (38 tests)
 - [x] Code coverage analysis with JaCoCo
 - [x] Mutation testing with PiTest (100% mutation coverage)
-- [x] JML specifications implemented
+- [x] JML specifications written
 - [x] JMH performance benchmarks implemented and executed
 - [x] Security tools integrated into CI/CD
 - [x] CodeQL and security workflows executed successfully
-- [ ] Review and remediation of remaining security findings
+- [x] Security findings reviewed (Snyk, SonarQube, GitGuardian, Scorecard)
+- [ ] OpenJML ESC/RAC results documented
+
+![Tests](https://img.shields.io/badge/tests-38%20passing-brightgreen)
+![JaCoCo](https://img.shields.io/badge/line%20coverage-96%25-brightgreen)
+![PIT](https://img.shields.io/badge/mutation%20score-100%25-brightgreen)
 
 Apache Commons CSV
 ===================
@@ -182,19 +187,3 @@ Apache Commons Components
 -------------------------
 
 Please see the [list of components](https://commons.apache.org/components.html)
-
-## Security and Quality Reports
-
-The security and quality assessment reports are available below:
-
-- [Security Analysis Report](SECURITY.md)
-- [Security and Quality Assessment Report](Security_and_Quality.md)
-
-Security tools integrated:
-- GitHub Dependabot
-- GitHub Secret Scanning
-- CodeQL
-- Snyk
-- SonarCloud
-- GitGuardian
-- OpenSSF Scorecard
