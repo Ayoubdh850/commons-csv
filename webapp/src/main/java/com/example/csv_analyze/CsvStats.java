@@ -16,7 +16,7 @@ public final class CsvStats {
     //@ public invariant 0 <= invalidRows && invalidRows <= MAX_ROWS;
 
     /*@ public normal_behavior
-      @   assignable validRows, invalidRows;
+      @   assignable \everything;
       @   ensures validRows == 0 && invalidRows == 0;
       @*/
     public CsvStats() {
