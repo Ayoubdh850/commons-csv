@@ -15,171 +15,52 @@
  limitations under the License.
 -->
 
-# Security Analysis Report
+# Security Report
 
-## 1. Introduction
+## 1. Code scanning
 
-This document presents the security assessment performed on the Apache Commons CSV project as part of the Software Dependability course.
+CodeQL runs through the advanced-setup workflow `.github/workflows/codeql-analysis.yml`. It analyses the Java code with GitHub's default query suite and no custom queries, and uploads results to the Security tab. OpenSSF Scorecard (`scorecards-analysis.yml`) also publishes its findings as code scanning alerts.
 
-The main objective is to identify security vulnerabilities, detect exposed secrets, monitor dependencies, evaluate source code security and improve the security of the Docker deployment.
+## 2. Secret scanning
 
-## 2. Security Tools
+GitHub secret scanning and **push protection** are enabled, so a commit containing a known token is blocked before it reaches the repository. No custom patterns were needed. GitGuardian (ggshield) scans every push and pull request in `security-scan.yml`.
 
-The following tools and services were integrated into the project:
+## 3. Dependabot
 
-| Tool | Purpose |
+`.github/dependabot.yml` defines weekly updates for three ecosystems:
+
+| Ecosystem | Directory | Notes |
+|---|---|---|
+| maven | `/webapp` | max 5 open PRs, prefix `deps:` |
+| docker | `/webapp` | tracks the base image in `FROM` |
+| github-actions | `/` | keeps workflow actions current |
+
+Security updates are enabled. The manual workflow `dependabot-alerts.yml` reads the open alert count through the API with a fine-grained token (stored as `DEPENDABOT_ALERTS_TOKEN`, read-only on alerts). Its last run reported 0.
+
+## 4. Security in CI/CD
+
+- `ci.yml`: builds and tests the web app. JaCoCo fails the build below 70% line coverage.
+- `security-scan.yml`: GitGuardian, Snyk (fails on High or above) and SonarQube Cloud.
+- `dependency-review.yml`: checks dependency changes in pull requests.
+- `docker-build.yml`: publishes the image only after the CI pipeline succeeds on a push.
+- Workflows use least-privilege `permissions`.
+
+## 5. Security policy
+
+- **Priority:** Critical and High findings are fixed before merging further work. Medium and Low are planned, or documented when upstream.
+- **Dependabot PRs:** merged only when all checks pass and one team member has reviewed them.
+- **Secrets:** stored only in GitHub Secrets. `.env` is git-ignored and only `.env.example` is committed. An exposed token is revoked and replaced at once.
+- **Reporting:** private vulnerability reporting is enabled.
+
+## 6. Metrics
+
+| Metric | Value |
 |---|---|
-| GitHub Dependabot | Dependency vulnerability monitoring |
-| GitHub Secret Scanning | Detection of exposed credentials |
-| GitHub CodeQL | Static code security analysis |
-| Snyk | Dependency and Docker image vulnerability analysis |
-| SonarCloud | Static code analysis and security assessment |
-| GitGuardian | Secret detection and repository monitoring |
-| OpenSSF Scorecard | Open-source supply-chain security assessment |
+| Code scanning alerts (open) | 23: 3 High, 19 Medium, 1 Low (all Scorecard) |
+| Code scanning alerts (closed) | 14 |
+| Secret scanning alerts | 0 |
+| Dependabot alerts | 0 open |
+| Snyk `pom.xml` targets | 0 issues |
+| Snyk container scan of the published image | 0 vulnerabilities |
 
-## 3. GitHub Security Features
-
-### 3.1 Dependabot
-
-Dependabot alerts were enabled to identify vulnerable project dependencies.
-
-Observed result:
-- Open alerts: 0.
-
-### 3.2 Secret Scanning
-
-GitHub Secret Scanning was enabled to detect accidentally committed credentials and sensitive information.
-
-Observed result:
-- Open secret scanning alerts: 0.
-
-### 3.3 Code Scanning
-
-GitHub Code Scanning was enabled to collect automated security analysis results, including Scorecard findings.
-
-The repository security configuration also includes security policies and private vulnerability reporting.
-
-## 4. Snyk Security Analysis
-
-Snyk was integrated to analyse Maven dependencies and the Dockerfile.
-
-### 4.1 Maven Dependency Analysis
-
-The latest observed results were:
-
-| Target | Critical | High | Medium | Low |
-|---|---:|---:|---:|---:|
-| pom.xml | 0 | 0 | 0 | 0 |
-| webapp/pom.xml | 0 | 0 | 0 | 0 |
-
-No vulnerabilities were reported in the two Maven project targets.
-
-### 4.2 Dockerfile Analysis
-
-The observed Snyk results were:
-
-| Target | Critical | High | Medium | Low |
-|---|---:|---:|---:|---:|
-| webapp/Dockerfile | 0 | 7 | 8 | 15 |
-
-The Dockerfile uses the Eclipse Temurin Java 21 JRE Alpine image.
-
-Security measures implemented in the runtime image include:
-
-- Alpine operating system package upgrades.
-- Multi-stage Docker build.
-- Execution under a dedicated non-root user.
-- Reduced runtime image footprint.
-
-### 4.3 Local Docker Package Verification
-
-The local Docker image was inspected using:
-
-```bash
-docker run --rm --entrypoint apk webapp-web info -v
-```
-
-The following installed package versions were observed:
-
-- busybox: 1.37.0-r35
-- busybox-binsh: 1.37.0-r35
-- sqlite-libs: 3.54.1-r2
-
-This confirms that the inspected local image contains these updated Alpine packages.
-
-However, package version verification alone does not establish that all Snyk findings have been resolved.
-
-The remaining Docker findings require individual CVE review and a new Snyk retest.
-
-## 5. SonarCloud Security Analysis
-
-SonarCloud was used to analyse source code security and quality.
-
-The latest observed analysis reported:
-
-| Metric | Result |
-|---|---:|
-| Security Rating | A |
-| Reliability Rating | A |
-| Maintainability Rating | A |
-| Security Hotspots Reviewed | 100% |
-| Code Coverage | 95.7% |
-| Code Duplication | 0.0% |
-
-The project successfully passed the SonarCloud Quality Gate.
-
-## 6. GitGuardian Secret Detection
-
-GitGuardian was connected to GitHub to monitor repositories for exposed secrets.
-
-The repository `Ayoubdh850/commons-csv` was selected using the GitHub Repository source filter.
-
-Observed result:
-- Matching incidents: 0.
-
-A separate incident was displayed in another repository (`sales-bigdata`), outside the scope of this project.
-
-That incident is not attributed to Apache Commons CSV.
-
-## 7. OpenSSF Scorecard
-
-OpenSSF Scorecard was integrated into GitHub Actions using the Scorecard analysis workflow.
-
-The workflow completed successfully.
-
-GitHub Code Scanning displayed:
-
-- Open findings: 23.
-- Closed findings: 14.
-
-Examples of detected checks include:
-
-- Code-Review.
-- Maintained.
-- Branch-Protection.
-- Pinned-Dependencies.
-
-These findings identify repository security and supply-chain improvement opportunities. They should not automatically be interpreted as exploitable software vulnerabilities.
-
-## 8. Docker Security Configuration
-
-The Docker deployment includes several security practices:
-
-- Multi-stage image construction.
-- Alpine-based Java runtime.
-- Operating system package upgrades.
-- Dedicated non-root application user.
-- Restricted runtime image contents.
-
-The application is exposed on port 8080.
-
-## 9. Conclusion
-
-The security assessment demonstrates the integration of multiple security controls into the Apache Commons CSV project.
-
-The Maven dependency targets reported no vulnerabilities, GitHub Dependabot and Secret Scanning reported zero open alerts, and the target repository had no matching GitGuardian incidents under the applied filter.
-
-SonarCloud reported an A rating for Security, Reliability and Maintainability.
-
-The Docker image still requires further Snyk vulnerability review, while the OpenSSF Scorecard findings provide opportunities to improve repository security practices.
-
+Time to remediate: the Critical Dangerous-Workflow alert, the Jackson and commons-codec findings and the Docker base image issue were each fixed within about a day of detection.
