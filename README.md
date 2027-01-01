@@ -78,20 +78,32 @@ Image on DockerHub: `docker pull ayoubdahhech/csv-analyzer:latest`
 
 ## Reports
 
-- [CI/CD](CICD.md)
-- [Docker](Docker.md)
+The project reports and technical documentation are available below:
+
+- [CI/CD Pipeline](CICD.md)
+- [Docker Deployment](Docker.md)
 - [Unit Testing](unit-testing.md)
 - [Code Coverage – JaCoCo](coverage.md)
 - [Mutation Testing – PiTest](mutation.md)
-## Status
-- [x] Local build
-- [x] CI/CD (GitHub Actions)
-- [x] Web application
-- [x] Docker image (DockerHub)
-- [x] Tests, JaCoCo, PiTest
-- [ ] JML and OpenJML
-- [ ] JMH benchmarks
-- [ ] Security analysis (CodeQL, Dependabot, GitGuardian, Snyk, SonarQube)
+- [Formal Specification and Verification – JML/OpenJML](JML.md)
+- [Performance Benchmarking – JMH](JMH.md)
+- [Security Analysis](SECURITY.md)
+- [Security and Quality Assessment](Security_and_Quality.md)
+
+## Project Status
+
+- [x] Local build and Maven verification
+- [x] GitHub Actions CI/CD pipeline
+- [x] Spring Boot web application
+- [x] Docker image published on DockerHub
+- [x] Unit testing (38 tests)
+- [x] Code coverage analysis with JaCoCo
+- [x] Mutation testing with PiTest (100% mutation coverage)
+- [x] JML specifications implemented
+- [x] JMH performance benchmarks implemented and executed
+- [x] Security tools integrated into CI/CD
+- [x] CodeQL and security workflows executed successfully
+- [ ] Review and remediation of remaining security findings
 
 Apache Commons CSV
 ===================
