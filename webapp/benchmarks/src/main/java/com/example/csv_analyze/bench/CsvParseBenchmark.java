@@ -3,7 +3,7 @@ package com.example.csv_analyze.bench;
 import java.io.IOException;
 import java.io.StringReader;
 import java.util.concurrent.TimeUnit;
-
+import com.example.csv_analyze.CsvAnalysis;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVParser;
 import org.apache.commons.csv.CSVRecord;
@@ -66,25 +66,27 @@ public class CsvParseBenchmark {
         }
     }
 
-    /** Parse and analyse every record, as the web application does. */
+    /** Parse and analyse every record using the application's analysis logic. */
     @Benchmark
     public void parseAndAnalyse(final Blackhole bh) throws IOException {
         int emptyCells = 0;
         int invalidRows = 0;
+
         try (CSVParser parser = FORMAT.parse(new StringReader(csv))) {
             int expected = parser.getHeaderMap().size();
+
             for (CSVRecord record : parser) {
-                if (record.size() != expected) {
+                bh.consume(record);
+
+                if (!CsvAnalysis.isValidRow(record.size(), expected)) {
                     invalidRows++;
                     continue;
                 }
-                for (String cell : record) {
-                    if (cell.isEmpty()) {
-                        emptyCells++;
-                    }
-                }
+
+                emptyCells += CsvAnalysis.countEmptyCells(record.values());
             }
         }
+
         bh.consume(emptyCells);
         bh.consume(invalidRows);
     }
