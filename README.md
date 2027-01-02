@@ -85,7 +85,7 @@ The project reports and technical documentation are available below:
 - [Unit Testing](testing.md)
 - [Code Coverage - JaCoCo](coverage.md)
 - [Mutation Testing - PiTest](mutation.md)
-- [Formal Specification and Verification - JML/OpenJML](JML.md)
+- [Formal Specification and Verification - JML/OpenJML](verification.md)
 - [Performance Benchmarking - JMH](benchmarking.md)
 - [Security Analysis](SECURITY.md)
 - [Security and Quality Assessment](Security_and_Quality.md)
@@ -104,7 +104,7 @@ The project reports and technical documentation are available below:
 - [x] Security tools integrated into CI/CD
 - [x] CodeQL and security workflows executed successfully
 - [x] Security findings reviewed (Snyk, SonarQube, GitGuardian, Scorecard)
-- [ ] OpenJML ESC/RAC results documented
+- [x] OpenJML ESC/RAC results documented
 
 ![Tests](https://img.shields.io/badge/tests-38%20passing-brightgreen)
 ![JaCoCo](https://img.shields.io/badge/line%20coverage-96%25-brightgreen)
